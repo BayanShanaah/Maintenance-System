@@ -1,13 +1,15 @@
 <%- include('partials/header', { title: title }) %>
 
-<main class="features-page">
+<section class="features-page">
   <h1>Planned features</h1>
   <p class="features-intro">
     Here is what the system will help you do, from reporting a maintenance
     issue to managing it as an administrator.
   </p>
 
-  <section class="features-list" aria-label="System features">
+<% if (features.length > 0) { %>
+
+  <section class="features-list">
     <% features.forEach(function (feature) { %>
       <article class="feature-card">
         <h2><%= feature.title %></h2>
@@ -15,7 +17,15 @@
       </article>
     <% }); %>
   </section>
-</main>
+
+<% } else { %>
+
+  <p>No features are available yet.</p>
+
+<% } %>
+
+<a href="/item/1" class="btn btn-primary">View Sample Maintenance Requests</a>
+</section>
 
 
 
