@@ -1,1 +1,22 @@
-<!--  -->
+<%- include('partials/header', { title: title }) %>
+
+<main class="features-page">
+  <h1>Planned features</h1>
+  <p class="features-intro">
+    Here is what the system will help you do, from reporting a maintenance
+    issue to managing it as an administrator.
+  </p>
+
+  <section class="features-list" aria-label="System features">
+    <% features.forEach(function (feature) { %>
+      <article class="feature-card">
+        <h2><%= feature.title %></h2>
+        <p><%= feature.description %></p>
+      </article>
+    <% }); %>
+  </section>
+</main>
+
+
+
+<%- include('partials/footer') %>

@@ -11,15 +11,38 @@ router.get('/about', (req, res) => {
     res.render('about');
 });
 
+
+
 router.get('/features', (req, res) => {
-    res.render('features');
+  const features = [
+    {
+      title: 'Report an issue',
+      description:
+        'Report maintenance issues quickly by choosing a category and describing the problem.'
+    },
+    {
+      title: 'Track progress',
+      description:
+        'Follow the progress of each report from submitted to resolved.'
+    },
+    {
+      title: 'Organize categories',
+      description:
+        'Group maintenance issues into clear categories so each request reaches the right place.'
+    },
+    {
+      title: 'Administrator management',
+      description:
+        'Helping administrators manage requests: review, update and close reports in one place.'
+    }
+  ];
+
+  res.render('features', {
+    title: 'Features',
+    features: features
+  });
 });
 
-router.get('/items/:id', (req, res) => {
-    res.render('item-detail', {
-        itemId: req.params.id
-    });
-});
 
 router.get('/contact', (req, res) => {
     res.render('contact');
@@ -28,5 +51,80 @@ router.get('/contact', (req, res) => {
 router.get('/layout-demo', (req, res) => {
     res.render('layout-demo');
 });
+
+
+const sampleItems = [
+  {
+    id: 1,
+    title: 'Broken air conditioner',
+    category: 'HVAC',
+    building: 'Engineering Building',
+    room: 'Room 204',
+    description: 'The air conditioner in the lecture hall is not cooling and makes a loud noise when it is turned on.',
+    priority: 'High',
+    status: 'Open',
+    reportedDate: '2026-11-10'
+  },
+  {
+    id: 2,
+    title: 'Water leak under the sink',
+    category: 'Plumbing',
+    building: 'Library',
+    room: 'Ground floor restroom',
+    description: 'Water is leaking from the pipe under the sink and the floor stays wet, which is a slipping risk.',
+    priority: 'Medium',
+    status: 'In Progress',
+    reportedDate: '2026-11-14'
+  },
+  {
+    id: 3,
+    title: 'Flickering ceiling lights',
+    category: 'Electrical',
+    building: 'Science Building',
+    room: 'Lab 3',
+    description: 'Two ceiling lights keep flickering during the day, which makes it hard for students to work.',
+    priority: 'Low',
+    status: 'Resolved',
+    reportedDate: '2026-11-02'
+  },
+  {
+    id: 4,
+    title: 'Damaged classroom door lock',
+    category: 'Security',
+    building: 'Business Building',
+    room: 'Room 110',
+    description: 'The door lock is broken, so the classroom cannot be locked at the end of the day.',
+    priority: 'High',
+    status: 'Open',
+    reportedDate: '2026-11-18'
+  }
+];
+ 
+
+router.get('/item/:id', (req, res) => {
+    const id = parseInt(req.params.id, 10);
+
+    const item = sampleItems.find((i) => i.id === id);
+
+    if (!item) {
+        return res.status(404).render('item-detail', {
+            title: 'Item not found',
+            currentPage: 'features',
+            item: null,
+            requestedId: req.params.id
+        });
+    }
+
+    res.render('item-detail', {
+        title: item.title,
+        currentPage: 'features',
+        item: item,
+        requestedId: req.params.id
+    });
+});
+
+ 
+router.sampleItems = sampleItems;
+
 
 module.exports = router;
