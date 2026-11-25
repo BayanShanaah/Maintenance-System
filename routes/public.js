@@ -4,7 +4,11 @@ const router = express.Router();
 
 
 router.get('/', (req, res) => {
-    res.render('home');
+    res.render('home', {
+        title: 'Home',
+        intro: 'A simple website where building users can report maintenance problems and follow them until they are fixed, instead of relying on phone calls, messages and word of mouth.',
+        currentPage: 'home'
+    });
 });
 
 router.get('/about', (req, res) => {
