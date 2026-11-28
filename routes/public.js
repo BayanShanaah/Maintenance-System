@@ -52,6 +52,10 @@ router.get('/contact', (req, res) => {
     res.render('contact');
 });
 
+router.get('/login', (req, res) => {
+    res.render('login');
+});
+
 router.get('/layout-demo', (req, res) => {
     res.render('layout-demo');
 });
