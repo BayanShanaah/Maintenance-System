@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-3">Maintenance Items</h1>
+    <p class="text-center mb-5"> Here is a list of reported maintenance issues. Click View Details to see more information. </p>
+
+    <div class="row g-4">
+
+        <% items.forEach(function(item) { %>
+            <div class="col-md-6">
+
+                <div class="card h-100 shadow-sm item-card">
+
+                    <div class="card-body">
+                        <h2 class="card-title h5 mb-3"><%= item.title %> </h2>
+                        <p class="card-text"> <strong>Category:</strong> <%= item.category %> </p>
+                        <p class="card-text"> <strong>Location:</strong> <%= item.building %> </p>
+                        <p class="card-text"> <strong>Status:</strong> <%= item.status %> </p>
+                        <a href="/item/<%= item.id %>" class="btn btn-pink mt-2"> View Details </a>
+                    </div>
+
+                </div>
+
+            </div>
+        <% }); %>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

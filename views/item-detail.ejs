@@ -1,69 +1,77 @@
 <%- include('./partials/header') %>
 
 <div class="container my-5">
+    <% if (item) { %>
 
-  <% if (item) { %>
-    <div class="card shadow-sm">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h1 class="h4 mb-0"><%= item.title %></h1>
-        <span class="text-muted">Report #<%= item.id %></span>
-      </div>
+        <div class="card shadow-sm item-detail-card">
 
-      <div class="card-body">
-        <p class="mb-4"><%= item.description %></p>
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h1 class="h4 mb-0"><%= item.title %></h1>
+                <span class="text-muted">Report #<%= item.id %></span>
+            </div>
 
-        <table class="table table-bordered mb-0">
-          <tr>
-            <th style="width: 30%;">Category</th>
-            <td><%= item.category %></td>
-          </tr>
-          <tr>
-            <th>Building / Location</th>
-            <td><%= item.building %> – <%= item.room %></td>
-          </tr>
-          <tr>
-            <th>Priority</th>
-            <td>
-              <% if (item.priority === 'High') { %>
-                <span class="badge bg-danger">High</span>
-              <% } else if (item.priority === 'Medium') { %>
-                <span class="badge bg-warning text-dark">Medium</span>
-              <% } else { %>
-                <span class="badge bg-secondary"><%= item.priority %></span>
-              <% } %>
-            </td>
-          </tr>
-          <tr>
-            <th>Status</th>
-            <td>
-              <% if (item.status === 'Resolved') { %>
-                <span class="badge bg-success">Resolved</span>
-              <% } else if (item.status === 'In Progress') { %>
-                <span class="badge bg-info text-dark">In Progress</span>
-              <% } else { %>
-                <span class="badge bg-primary"><%= item.status %></span>
-              <% } %>
-            </td>
-          </tr>
-          <tr>
-            <th>Date Reported</th>
-            <td><%= item.reportedDate %></td>
-          </tr>
-        </table>
-      </div>
-    </div>
+            <div class="card-body">
 
-  <% } else { %>
-    <div class="alert alert-warning" role="alert">
-      <h1 class="h4">Item not found</h1>
-      <p class="mb-0">
-        Sorry, there is no maintenance report with ID
-        <strong><%= requestedId %></strong>. Please check the link and try again.
-      </p>
-    </div>
-  <% } %>
+                <p class="mb-4"><%= item.description %></p>
 
-  <a href="/features" class="btn btn-outline-secondary mt-4">&larr; Back to all reports</a>
+                <table class="table table-bordered mb-0">
+
+                    <tr>
+                        <th style="width: 30%;">Category</th>
+                        <td><%= item.category %></td>
+                    </tr>
+
+                    <tr>
+                        <th>Building / Location</th>
+                        <td><%= item.building %> – <%= item.room %></td>
+                    </tr>
+
+                    <tr>
+                        <th>Priority</th>
+                        <td>
+                            <% if (item.priority === 'High') { %>
+                                <span class="badge bg-danger">High</span>
+                            <% } else if (item.priority === 'Medium') { %>
+                                <span class="badge bg-warning text-dark">Medium</span>
+                            <% } else { %>
+                                <span class="badge bg-secondary"><%= item.priority %></span>
+                            <% } %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            <% if (item.status === 'Resolved') { %>
+                                <span class="badge bg-success">Resolved</span>
+                            <% } else if (item.status === 'In Progress') { %>
+                                <span class="badge bg-info text-dark">In Progress</span>
+                            <% } else { %>
+                                <span class="badge bg-primary"><%= item.status %></span>
+                            <% } %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Date Reported</th>
+                        <td><%= item.reportedDate %></td>
+                    </tr>
+
+                </table>
+
+            </div>
+        </div>
+
+    <% } else { %>
+        <div class="alert alert-warning" role="alert">
+            <h1 class="h4">Item not found</h1>
+            <p class="mb-0"> Sorry, there is no maintenance report with ID <strong><%= requestedId %></strong>. Please check the link and try again.</p>
+        </div>
+    <% } %>
+
+    <a href="/items" class="btn btn-outline-secondary mt-4"> &larr; Back to all reports </a>
+
 </div>
 
 <%- include('./partials/footer') %>
+

@@ -1,32 +1,33 @@
 <%- include('partials/header', { title: title }) %>
 
-<section class="features-page">
-  <h1>Planned features</h1>
-  <p class="features-intro">
-    Here is what the system will help you do, from reporting a maintenance
-    issue to managing it as an administrator.
-  </p>
+<div class="container py-5">
 
-<% if (features.length > 0) { %>
+    <h1 class="text-center mb-3">Planned Features</h1>
+    <p class="text-center mb-5"> Here is what the system will help you do, from reporting a maintenance issue to managing it as an administrator. </p>
 
-  <section class="features-list">
-    <% features.forEach(function (feature) { %>
-      <article class="feature-card">
-        <h2><%= feature.title %></h2>
-        <p><%= feature.description %></p>
-      </article>
-    <% }); %>
-  </section>
+    <% if (features.length > 0) { %>
+        <div class="row g-4">
 
-<% } else { %>
+            <% features.forEach(function (feature) { %>
+                <div class="col-md-6 col-lg-4">
 
-  <p>No features are available yet.</p>
+                    <div class="card h-100 shadow-sm feature-card">
 
-<% } %>
+                        <div class="card-body">
+                            <h2 class="card-title h5"><%= feature.title %></h2>
+                            <p class="card-text"><%= feature.description %></p>
+                        </div>
 
-<a href="/item/1" class="btn btn-primary">View Sample Maintenance Requests</a>
-</section>
+                    </div>
+                </div>
+            <% }); %>
 
+        </div>
+    <% } else { %>
+        <p class="text-center">No features are available yet.</p>
+    <% } %>
 
+</div>
 
 <%- include('partials/footer') %>
+
