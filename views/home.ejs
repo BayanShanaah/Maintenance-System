@@ -1,61 +1,91 @@
 <%- include('partials/header') %>
-<h1><%= title %></h1>
+
+<div class="container py-4">
+
+    <section class="text-center p-5 mb-4 home-hero">
+        <h1 class="mb-3">Building Maintenance and Reporting System</h1>
+        <p class="lead"><%= intro %></p>
+
+        <div class="mt-4">
+            <a href="/features" class="btn btn-pink me-2 mb-2">Explore Features</a>
+            <a href="/about" class="btn btn-outline-pink me-2 mb-2">About the Project</a>
+            <a href="/contact" class="btn btn-outline-pink mb-2">Contact Us</a>
+        </div>
+
+    </section>
 
 
-  <section class="hm-hero">
-    <h1>Building Maintenance and Reporting System</h1>
-    <p><%= intro %></p>
-    <div class="hm-btns">
-      <a class="hm-primary" href="/features">Explore Features</a>
-      <a href="/about">About the Project</a>
-      <a href="/contact">Contact Us</a>
-    </div>
-  </section>
+    <section class="py-4">
+        <h2 class="text-center mb-4">The Problem</h2>
 
-  <section class="hm-section">
-    <h2>The Problem</h2>
-    <div class="hm-cards">
-      <div class="hm-card">
-        <h3>Hard to report</h3>
-        <p>Without a clear process, people are unsure who to tell about a broken light, a leak or a faulty door.</p>
-      </div>
-      <div class="hm-card">
-        <h3>Hard to organize</h3>
-        <p>Requests arrive through different channels, so they get mixed up, duplicated or forgotten.</p>
-      </div>
-      <div class="hm-card">
-        <h3>Hard to follow up</h3>
-        <p>Reporters rarely find out whether their issue was received, assigned or resolved.</p>
-      </div>
-    </div>
-  </section>
+        <div class="row g-3">
 
-  <section class="hm-section">
-    <h2>How Our System Helps</h2>
-    <div class="hm-cards">
-      <div class="hm-card">
-        <h3>One place to report</h3>
-        <p>Every issue is submitted in the same way, with the details maintenance staff need.</p>
-      </div>
-      <div class="hm-card">
-        <h3>Organized requests</h3>
-        <p>Issues are kept together in one list so nothing gets lost.</p>
-      </div>
-      <div class="hm-card">
-        <h3>Clear tracking</h3>
-        <p>Everyone can see the status of a request from submission to completion.</p>
-      </div>
-    </div>
-  </section>
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">Hard to report</h3>
+                    <p>Without a clear process, people are unsure who to tell about a broken light, a leak or a faulty door.</p>
+                </div>
+            </div>
 
-  <section class="hm-section">
-    <h2>How It Works</h2>
-    <ol class="hm-steps">
-      <li>Describe the maintenance problem and where it is.</li>
-      <li>Submit the report through the website.</li>
-      <li>Maintenance staff review and handle the request.</li>
-      <li>Follow the progress until the issue is resolved.</li>
-    </ol>
-  </section>
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">Hard to organize</h3>
+                    <p>Requests arrive through different channels, so they get mixed up, duplicated or forgotten.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">Hard to follow up</h3>
+                    <p>Reporters rarely find out whether their issue was received, assigned or resolved.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="py-4">
+        <h2 class="text-center mb-4">How Our System Helps</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">One place to report</h3>
+                    <p>Every issue is submitted in the same way, with the details maintenance staff need.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">Organized requests</h3>
+                    <p>Issues are kept together in one list so nothing gets lost.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 p-3">
+                    <h3 class="h5">Clear tracking</h3>
+                    <p>Everyone can see the status of a request from submission to completion.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="py-4">
+        <h2 class="text-center mb-4">How It Works</h2>
+
+        <ol class="list-group list-group-numbered">
+            <li class="list-group-item">Describe the maintenance problem and where it is.</li>
+            <li class="list-group-item">Submit the report through the website.</li>
+            <li class="list-group-item">Maintenance staff review and handle the request.</li>
+            <li class="list-group-item">Follow the progress until the issue is resolved.</li>
+        </ol>
+    </section>
+
+</div>
 
 <%- include('partials/footer') %>

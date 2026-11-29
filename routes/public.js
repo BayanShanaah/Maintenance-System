@@ -21,23 +21,19 @@ router.get('/features', (req, res) => {
   const features = [
     {
       title: 'Report an issue',
-      description:
-        'Report maintenance issues quickly by choosing a category and describing the problem.'
+      description: 'Report maintenance issues quickly by choosing a category and describing the problem.'
     },
     {
       title: 'Track progress',
-      description:
-        'Follow the progress of each report from submitted to resolved.'
+      description:'Follow the progress of each report from submitted to resolved.'
     },
     {
       title: 'Organize categories',
-      description:
-        'Group maintenance issues into clear categories so each request reaches the right place.'
+      description:'Group maintenance issues into clear categories so each request reaches the right place.'
     },
     {
       title: 'Administrator management',
-      description:
-        'Helping administrators manage requests: review, update and close reports in one place.'
+      description:'Helping administrators manage requests: review, update and close reports in one place.'
     }
   ];
 
@@ -107,6 +103,14 @@ const sampleItems = [
     reportedDate: '2026-11-18'
   }
 ];
+
+
+router.get('/items', (req, res) => {
+    res.render('items', {
+        title: 'Maintenance Items',
+        items: sampleItems
+    });
+});
  
 
 router.get('/item/:id', (req, res) => {
