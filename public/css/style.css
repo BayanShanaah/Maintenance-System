@@ -115,3 +115,10 @@ h1, h2, h3, h4, h5 {
     color: #d65d91;
     font-size: 80px;
 }
+
+.nav-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 10px;
+}
