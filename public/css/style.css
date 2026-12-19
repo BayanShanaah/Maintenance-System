@@ -122,3 +122,27 @@ h1, h2, h3, h4, h5 {
     object-fit: contain;
     margin-right: 10px;
 }
+
+.dark-theme {
+    background-color: #25232b;
+    color: #eeeeee;
+}
+
+.dark-theme h1, .dark-theme h2, .dark-theme h3, .dark-theme h4, .dark-theme h5 {
+    color: #e69ab9;
+}
+
+.dark-theme .card {
+    background-color: #35313c;
+    color: #eeeeee;
+    border-color: #554654;
+}
+
+.dark-theme .form-control, .dark-theme .form-select {
+    background-color: #35313c;
+    color: white;
+    border-color: #665568;
+}
+.dark-theme .form-control::placeholder {
+    color: #cccccc;
+}
