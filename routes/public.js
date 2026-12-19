@@ -12,9 +12,11 @@ router.get('/', (req, res) => {
 });
 
 router.get('/about', (req, res) => {
-    res.render('about');
+    res.render('about', {
+      title: 'About',
+      currentPage: 'about'
+    });
 });
-
 
 
 router.get('/features', (req, res) => {
@@ -39,17 +41,22 @@ router.get('/features', (req, res) => {
 
   res.render('features', {
     title: 'Features',
-    features: features
+    features: features,
+    currentPage: 'features'
   });
 });
 
 
 router.get('/contact', (req, res) => {
-    res.render('contact');
+    res.render('contact', {
+    currentPage: 'contact'
+  });
 });
 
 router.get('/login', (req, res) => {
-    res.render('login');
+    res.render('login', {
+    currentPage: 'login'
+  });
 });
 
 router.get('/layout-demo', (req, res) => {
@@ -107,10 +114,12 @@ const sampleItems = [
 
 router.get('/items', (req, res) => {
     res.render('items', {
-        title: 'Maintenance Items',
-        items: sampleItems
+      title: 'Maintenance Items',
+      items: sampleItems,
+      currentPage: 'items'
     });
 });
+
  
 
 router.get('/item/:id', (req, res) => {

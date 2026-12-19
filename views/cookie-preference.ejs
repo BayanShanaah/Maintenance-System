@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm form-card">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-3"> Appearance Preferences</h1>
+                    <p class="text-center mb-4"> Choose your preferred website appearance. </p>
+
+                    <% if (error) { %>
+                        <div class="alert alert-danger"> error %> </div>
+                    <% } %>
+
+                    <form action="/preferences" method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">Select Theme</label>
+                            <select name="theme" class="form-select">
+                                <option value="light" <%= theme === 'light' ? 'selected' : '' %>> Light Mode </option>
+                                <option value="dark" <%= theme === 'dark' ? 'selected' : '' %>> Dark Mode </option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-pink w-100">Save Preference</button>
+                    </form>
+
+                    <div class="alert alert-info mt-4"> Current preference: <strong><%= theme %></strong> </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
