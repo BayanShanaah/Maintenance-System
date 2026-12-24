@@ -32,13 +32,13 @@ const publicRoutes = require('./routes/public');
 const preferenceRoutes = require('./routes/preferences');
 const authRoutes = require('./routes/auth');
 const registerRoutes = require('./routes/register');
-const dashboardPlaceholder = require('./routes/dashboard-placeholder');
+const dashboardRoutes = require('./routes/dashboard');
 
 app.use('/', publicRoutes);
 app.use('/preferences', preferenceRoutes);
 app.use('/', authRoutes);
 app.use('/', registerRoutes);
-app.use('/', dashboardPlaceholder);
+app.use('/', dashboardRoutes);
 
 app.use((req, res) => {
     res.status(404).render('404' ,  { currentPage: '' });

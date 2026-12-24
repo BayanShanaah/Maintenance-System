@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+
+    <section class="home-hero text-center p-4 mb-4">
+        <h1>Welcome, <%= user.name || user.email %>!</h1>
+        <p class="lead mb-0">You are logged in to the Building Maintenance and Reporting System.</p>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm feature-card">
+                <div class="card-body">
+                    <h2 class="h5">Submit a Request</h2>
+                    <p>Report a new maintenance problem in your building.</p>
+                    <a href="/submit-request" class="btn btn-pink">Submit a Request</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm feature-card">
+                <div class="card-body">
+                    <h2 class="h5">My Submissions</h2>
+                    <p>View the requests you have submitted.</p>
+                    <a href="/my-submissions" class="btn btn-pink">My Submissions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4" role="alert">
+        Requests are stored temporarily in this phase and are cleared when the server restarts.
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
