@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+
+  <h1 class="text-center mb-3">My Submissions</h1>
+
+  <p class="text-center mb-5">The maintenance reports you have submitted.</p>
+
+  <% if (success) { %>
+    <div class="alert alert-success">
+      Your maintenance request was submitted successfully.
+    </div>
+  <% } %>
+
+  <% if (updated) { %>
+    <div class="alert alert-success">
+      Your maintenance request was updated.
+    </div>
+  <% } %>
+
+  <% if (deleted) { %>
+    <div class="alert alert-success">
+      Your maintenance request was deleted.
+    </div>
+  <% } %>
+
+  <% if (reports.length) { %>
+    <div class="row g-4">
+      <% reports.forEach(function (report) { %>
+        <div class="col-md-6">
+          <%- include('partials/report-card', { report, showOwnerActions: true }) %>
+        </div>
+    <% }); %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info text-center">
+      You have not submitted any maintenance reports yet.
+    </div>
+  <% } %>
+
+  <div class="text-center mt-4">
+    <a href="/requests/new" class="btn btn-pink">Submit a Request</a>
+  </div>
+  
+</div>
+<%- include('partials/footer') %>

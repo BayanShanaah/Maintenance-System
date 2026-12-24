@@ -10,7 +10,7 @@
                     <p class="text-center mb-4"> Choose your preferred website appearance. </p>
 
                     <% if (error) { %>
-                        <div class="alert alert-danger"> error %> </div>
+                        <div class="alert alert-danger"> <%= error %> </div>
                     <% } %>
 
                     <form action="/preferences" method="POST">

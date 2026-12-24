@@ -13,18 +13,29 @@
                             Your account has been created. You can now log in.
                         </div>
                         <a href="/login" class="btn btn-pink w-100">Go to Login</a>
+
                     <% } else { %>
                         <p class="text-center mb-4">Create an account to report maintenance problems.</p>
 
                         <% if (Object.keys(errors).length > 0) { %>
-                            <div class="alert alert-danger" role="alert">Please fix the highlighted fields.</div>
+                            <div class="alert alert-danger" role="alert">
+                                Please fix the highlighted fields.
+                            </div>
                         <% } %>
 
                         <form method="POST" action="/register" novalidate>
                             <div class="mb-3">
                                 <label for="name" class="form-label">Full Name</label>
-                                <input type="text" class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name" name="name" value="<%= values.name %>" autocomplete="name" placeholder="Your full name" required
-                                    <% if (errors.name) { %>aria-invalid="true" aria-describedby="nameError"<% } %>>
+                                <input 
+                                type="text" 
+                                class="form-control <%= errors.name ? 'is-invalid' : '' %>" 
+                                id="name" 
+                                name="name" 
+                                value="<%= values.name %>" 
+                                autocomplete="name" 
+                                placeholder="Your full name" 
+                                required
+                                <% if (errors.name) { %>aria-invalid="true" aria-describedby="nameError"<% } %>>
                                 <% if (errors.name) { %>
                                     <div class="invalid-feedback" id="nameError"><%= errors.name %></div>
                                 <% } %>
@@ -32,8 +43,14 @@
 
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email Address</label>
-                                <input type="email" class="form-control <%= errors.email ? 'is-invalid' : '' %>" id="email" name="email" value="<%= values.email %>" autocomplete="email" placeholder="you@example.com" required
-                                    <% if (errors.email) { %>aria-invalid="true" aria-describedby="emailError"<% } %>>
+                                <input type="email"
+                                class="form-control <%= errors.email ? 'is-invalid' : '' %>" 
+                                id="email" 
+                                name="email" 
+                                value="<%= values.email %>" 
+                                autocomplete="email" 
+                                placeholder="you@example.com" required
+                                <% if (errors.email) { %>aria-invalid="true" aria-describedby="emailError"<% } %>>
                                 <% if (errors.email) { %>
                                     <div class="invalid-feedback" id="emailError"><%= errors.email %></div>
                                 <% } %>
@@ -41,18 +58,29 @@
 
                             <div class="mb-3">
                                 <label for="password" class="form-label">Password</label>
-                                <input type="password" class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" autocomplete="new-password" required
-                                    aria-describedby="passwordHelp<%= errors.password ? ' passwordError' : '' %>" <% if (errors.password) { %>aria-invalid="true"<% } %>>
+                                <input type="password" 
+                                class="form-control <%= errors.password ? 'is-invalid' : '' %>" 
+                                id="password" name="password" 
+                                autocomplete="new-password" 
+                                required
+                                aria-describedby="passwordHelp<%= errors.password ? ' passwordError' : '' %>" 
+                                <% if (errors.password) { %>aria-invalid="true"<% } %>>
                                 <% if (errors.password) { %>
                                     <div class="invalid-feedback" id="passwordError"><%= errors.password %></div>
                                 <% } %>
+
                                 <div class="form-text" id="passwordHelp">Use 8 to 72 characters.</div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="confirmPassword" class="form-label">Confirm Password</label>
-                                <input type="password" class="form-control <%= errors.confirmPassword ? 'is-invalid' : '' %>" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required
-                                    <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirmPasswordError"<% } %>>
+                                <input type="password" 
+                                class="form-control <%= errors.confirmPassword ? 'is-invalid' : '' %>" 
+                                id="confirmPassword" 
+                                name="confirmPassword" 
+                                autocomplete="new-password" 
+                                required
+                                <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirmPasswordError"<% } %>>
                                 <% if (errors.confirmPassword) { %>
                                     <div class="invalid-feedback" id="confirmPasswordError"><%= errors.confirmPassword %></div>
                                 <% } %>
