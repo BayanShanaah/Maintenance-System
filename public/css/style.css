@@ -146,3 +146,14 @@ h1, h2, h3, h4, h5 {
 .dark-theme .form-control::placeholder {
     color: #cccccc;
 }
+.dark-theme .form-control.is-invalid {
+    border-color: #ff8a94;
+}
+
+.dark-theme .invalid-feedback {
+    color: #ff8a94;
+}
+
+.dark-theme .form-text {
+    color: #cccccc;
+}
