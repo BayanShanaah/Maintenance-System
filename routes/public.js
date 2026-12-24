@@ -53,12 +53,6 @@ router.get('/contact', (req, res) => {
   });
 });
 
-router.get('/login', (req, res) => {
-    res.render('login', {
-    currentPage: 'login'
-  });
-});
-
 router.get('/layout-demo', (req, res) => {
     res.render('layout-demo');
 });

@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<!-- PLACEHOLDER page. Member 4 builds the real views/dashboard.ejs. -->
+<div class="container py-5">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h1 class="h3">Welcome, <%= user.name %>!</h1>
+            <p class="mb-1">You are logged in as <b><%= user.email %></b> (role: <%= user.role %>).</p>
+            <p class="text-muted">This is a temporary page. Member 4's dashboard will replace it.</p>
+
+            <form method="POST" action="/logout">
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
