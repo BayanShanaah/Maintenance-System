@@ -1,0 +1,185 @@
+
+<%- include('partials/header') %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm form-card">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-4">
+                        <%= editing ? 'Edit Maintenance Request' : 'Submit a Maintenance Request' %>
+                    </h1>
+
+                    <% if (errors.form) { %>
+                        <div class="alert alert-danger">
+                            <%= errors.form %>
+                        </div>
+                    <% } %>
+
+                    <% if (Object.keys(errors).length > 0) { %>
+                        <div class="alert alert-danger">
+                            Please correct the highlighted fields.
+                        </div>
+                    <% } %>
+
+                    <form
+                    method="POST"
+                    action="<%= editing ? '/requests/' + requestId + '/edit' : '/requests' %>"
+                    novalidate>
+
+                        <div class="mb-3">
+
+                            <label for="title" class="form-label">Request Title</label>
+
+                            <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            maxlength="100"
+                            required
+                            class="form-control <%= errors.title ? 'is-invalid' : '' %>"
+                            value="<%= values.title || '' %>">
+
+                            <% if (errors.title) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.title %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="category" class="form-label">Category</label>
+
+                            <select
+                            id="category"
+                            name="category"
+                            required
+                            class="form-select <%= errors.category ? 'is-invalid' : '' %>">
+
+                                <option value="">Choose a category</option>
+
+                                <% categories.forEach(function (item) { %>
+                                    <option
+                                    value="<%= item %>"
+                                    <%= values.category === item ? 'selected' : '' %>>
+                                        <%= item %>
+                                    </option>
+                                <% }); %>
+
+                            </select>
+
+                            <% if (errors.category) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.category %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="building" class="form-label">Building</label>
+
+                            <input
+                            type="text"
+                            id="building"
+                            name="building"
+                            maxlength="100"
+                            required
+                            class="form-control <%= errors.building ? 'is-invalid' : '' %>"
+                            value="<%= values.building || '' %>">
+
+                            <% if (errors.building) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.building %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="room" class="form-label">Room / Location</label>
+
+                            <input
+                            type="text"
+                            id="room"
+                            name="room"
+                            maxlength="100"
+                            required
+                            class="form-control <%= errors.room ? 'is-invalid' : '' %>"
+                            value="<%= values.room || '' %>">
+
+                            <% if (errors.room) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.room %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="description" class="form-label">Description</label>
+
+                            <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            maxlength="2000"
+                            required
+                            class="form-control <%= errors.description ? 'is-invalid' : '' %>"><%= values.description || '' %></textarea>
+
+                            <% if (errors.description) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.description %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="priority" class="form-label">Priority</label>
+
+                            <select
+                            id="priority"
+                            name="priority"
+                            required
+                            class="form-select <%= errors.priority ? 'is-invalid' : '' %>">
+
+                                <option value="">Choose priority</option>
+
+                                <% priorities.forEach(function (item) { %>
+                                    <option
+                                    value="<%= item %>"
+                                    <%= values.priority === item ? 'selected' : '' %>>
+                                        <%= item %>
+                                    </option>
+                                <% }); %>
+
+                            </select>
+
+                            <% if (errors.priority) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.priority %>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <button type="submit" class="btn btn-pink w-100">
+                            <%= editing ? 'Save Changes' : 'Submit Request' %>
+                        </button>
+
+                        <a href="/my-submissions" class="btn btn-outline-pink w-100 mt-2">
+                            Cancel
+                        </a>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

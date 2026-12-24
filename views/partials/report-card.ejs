@@ -1,0 +1,40 @@
+<div class="card h-100 shadow-sm item-card">
+
+  <div class="card-body">
+    <h2 class="card-title h5 mb-3"><%= report.title %></h2>
+
+    <p class="mb-3">
+      <span 
+      class="badge <%= report.priority === 'High' ? 'bg-danger' : report.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-secondary' %>">
+      Priority: <%= report.priority %>
+      </span>
+
+      <span 
+      class="badge <%= report.status === 'Resolved' ? 'bg-success' : report.status === 'In Progress' ? 'bg-info text-dark' : 'bg-primary' %>">
+      <%= report.status %>
+      </span>
+    </p>
+
+    <p class="mb-1"><strong>Category:</strong> <%= report.category %></p>
+    <p class="mb-1"><strong>Location:</strong> <%= report.building %> – <%= report.room %></p>
+
+    <p class="mb-3"><strong>Reported:</strong> 
+      <%= report.reportedDate ? new Date(report.reportedDate).toLocaleDateString() : new Date(report.createdAt).toLocaleDateString() %>
+    </p>
+
+    <p><%= report.description %></p>
+
+    <% if (showOwnerActions) { %>
+      <a class="btn btn-sm btn-outline-primary" href="/requests/<%= report._id %>/edit">Edit</a>
+      <form 
+        method="POST" 
+        action="/requests/<%= report._id %>/delete" 
+        class="d-inline" 
+        onsubmit="return confirm('Delete this request?');">
+        
+        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+      </form>
+    <% } %>
+
+  </div>
+</div>

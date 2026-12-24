@@ -1,0 +1,75 @@
+ <%- include('partials/header') %>
+
+<div class="container py-5">
+
+  <h1 class="text-center mb-4">Search Maintenance Requests</h1>
+
+  <div class="card shadow-sm form-card mb-4">
+    <div class="card-body p-4">
+
+      <form method="GET" action="/search" class="row g-3 align-items-end">
+
+        <div class="col-md-5">
+          <label for="q" class="form-label">Search term</label>
+          <input
+            type="text"
+            class="form-control"
+            id="q"
+            name="q"
+            value="<%= q %>"
+            placeholder="e.g. leak, library">
+        </div>
+
+        <div class="col-md-3">
+          <label for="category" class="form-label">Category</label>
+          <select class="form-select" id="category" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach(function (name) { %>
+              <option value="<%= name %>" <%= category === name ? 'selected' : '' %>><%= name %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label for="status" class="form-label">Status</label>
+          <select class="form-select" id="status" name="status">
+            <option value="">All statuses</option>
+            <% statuses.forEach(function (name) { %>
+              <option value="<%= name %>" <%= status === name ? 'selected' : '' %>><%= name %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-pink w-100">Search</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <% if (q || category || status) { %>
+    <p>
+      Found <strong><%= results.length %></strong> result(s).
+      <a href="/search">Clear</a>
+    </p>
+  <% } %>
+
+  <% if (results.length) { %>
+    <div class="row g-4">
+      <% results.forEach(function (report) { %>
+        <div class="col-md-6">
+          <%- include('partials/report-card', { report, showOwnerActions: false }) %>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info text-center">
+      No maintenance requests match your search.
+    </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>
